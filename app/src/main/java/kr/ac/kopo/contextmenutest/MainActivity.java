@@ -1,5 +1,6 @@
 package kr.ac.kopo.contextmenutest;
 
+import android.content.DialogInterface;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.ContextMenu;
@@ -22,6 +23,7 @@ public class MainActivity extends AppCompatActivity {
     LinearLayout linear;
 
     int rotationDegree;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -32,6 +34,9 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        linear = findViewById(R.id.main);
+
         btnRotation = findViewById(R.id.btn_bg);
         btnZoomin = findViewById(R.id.btn_change);
 
@@ -41,30 +46,34 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) {
                 AlertDialog.Builder dialog = new AlertDialog.Builder(MainActivity.this);
                 dialog.setTitle("대화상자연습");
-                dialog.setMessage("대화상자 내의 내용 부분이에요.");
+                dialog.setMessage("배경색을 파랑색으로 변경할까요?");
                 dialog.setIcon(R.drawable.icon);
+                dialog.setPositiveButton("확인", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        linear.setBackgroundColor(Color.BLUE);
+                    }
+                });
+                dialog.setNegativeButton("취소", null);
                 dialog.show();
             }
         });
 
         registerForContextMenu(btnRotation);
         registerForContextMenu(btnZoomin);
-
-
     }
 
     @Override
-    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo){
+    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
         super.onCreateContextMenu(menu, v, menuInfo);
-
         MenuInflater menuInflater = getMenuInflater();
 
-        if(v == btnRotation){
+        if (v == btnRotation) {
             menu.setHeaderTitle("배경색변경");
             menuInflater.inflate(R.menu.context_menu1, menu);
         }
 
-        if(v == btnZoomin){
+        if (v == btnZoomin) {
             menu.setHeaderTitle("버튼 변경");
             menuInflater.inflate(R.menu.context_menu2, menu);
         }
@@ -74,20 +83,20 @@ public class MainActivity extends AppCompatActivity {
     public boolean onContextItemSelected(@NonNull MenuItem item) {
         super.onContextItemSelected(item);
 
-        if(item.getItemId() == R.id.item_bg_orange){
+        if (item.getItemId() == R.id.item_bg_orange) {
             linear.setBackgroundColor(Color.rgb(255, 165, 0));
             return true;
-        }else if (item.getItemId() == R.id.item_bg_yellow) {
+        } else if (item.getItemId() == R.id.item_bg_yellow) {
             linear.setBackgroundColor(Color.YELLOW);
             return true;
-        }else if (item.getItemId() == R.id.item_bg_red) {
+        } else if (item.getItemId() == R.id.item_bg_red) {
             linear.setBackgroundColor(Color.RED);
             return true;
-        }else if (item.getItemId() == R.id.btn_change) {
-            rotationDegree +=45;
+        } else if (item.getItemId() == R.id.btn_change) {
+            rotationDegree += 45;
             btnZoomin.setRotation(rotationDegree);
             return true;
-        }else if (item.getItemId() == R.id.btn_bg) {
+        } else if (item.getItemId() == R.id.btn_bg) {
             btnZoomin.setScaleX(2);
             return true;
         }
